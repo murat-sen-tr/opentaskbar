@@ -213,7 +213,7 @@ swift test
 - **Memory:** `[weak self]` in closures, `Set<AnyCancellable>` for Combine (minimal), `deinit` cleanup
 - **Error handling:** `try?` + `guard`; minimal `do/catch` (only in ThumbnailService)
 - **No storyboards/xibs:** All views programmatic with `NSLayoutConstraint.activate()`
-- **No SwiftUI:** Pure AppKit
+- **No SwiftUI:** Pure AppKit. Sole exception: `DropletSurfaceView` hosts a small SwiftUI view for the Droplet glass, because `NSGlassEffectView` ignores layer masks and the masked glass needs `.glassEffect` + `.mask`
 - **No doc comments:** No `///` inline docs
 - **No third-party dependencies**
 
