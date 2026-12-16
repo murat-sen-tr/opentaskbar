@@ -1,11 +1,8 @@
 import AppKit
-import SwiftUI
 
-// Background of the Droplet style: live system glass, so windows behind the bar show through.
-// The glass is masked to 66% in the centre and full strength along a soft 7 pt rim (the
-// water-drop refraction), dimmed 44%, with a hairline fading from white (top) to black (bottom).
-// SwiftUI is used only here: NSGlassEffectView ignores layer masks, and the masked glass
-// needs SwiftUI's .glassEffect + .mask. Before macOS 26 there is no system glass: dark fill.
+// Background of the Droplet style: live system glass, so windows behind the bar show through,
+// using only the public material: dark clear glass with a 20% black tint.
+// Before macOS 26 there is no system glass: a dark fill.
 final class DropletSurfaceView: NSView {
     static let cornerRadius: CGFloat = 18
 
@@ -14,7 +11,7 @@ final class DropletSurfaceView: NSView {
         didSet { updateFill() }
     }
 
-    private var host: NSView?
+    private var glass: NSView?
 
     override init(frame frameRect: NSRect) {
         super.init(frame: frameRect)
@@ -23,7 +20,12 @@ final class DropletSurfaceView: NSView {
         layer?.cornerCurve = .continuous
         layer?.masksToBounds = true
         if #available(macOS 26.0, *) {
-            let glass = GlassHost(rootView: DropletGlass())
+            let glass = NSGlassEffectView()
+            glass.appearance = NSAppearance(named: .darkAqua)
+            glass.cornerRadius = Self.cornerRadius
+            if #available(macOS 27.0, *) { glass.effectIsInteractive = false }
+            glass.style = .clear
+            glass.tintColor = NSColor(calibratedWhite: 0, alpha: 0.20)
             glass.translatesAutoresizingMaskIntoConstraints = false
             addSubview(glass)
             NSLayoutConstraint.activate([
@@ -32,7 +34,7 @@ final class DropletSurfaceView: NSView {
                 glass.topAnchor.constraint(equalTo: topAnchor),
                 glass.bottomAnchor.constraint(equalTo: bottomAnchor),
             ])
-            host = glass
+            self.glass = glass
         }
         updateFill()
     }
@@ -41,36 +43,12 @@ final class DropletSurfaceView: NSView {
         fatalError("init(coder:) has not been implemented")
     }
 
+    // Purely decorative: clicks on the bar's empty area go to the taskbar, not the glass.
+    override func hitTest(_ point: NSPoint) -> NSView? { nil }
+
     private func updateFill() {
-        host?.isHidden = isOpaqueFallback
+        glass?.isHidden = isOpaqueFallback
         layer?.backgroundColor = isOpaqueFallback ? NSColor.black.cgColor
-            : (host == nil ? NSColor.black.withAlphaComponent(0.55).cgColor : nil)
-    }
-
-    @available(macOS 26.0, *)
-    final class GlassHost: NSHostingView<DropletGlass> {
-        // Purely decorative: clicks on the bar's empty area go to the taskbar, not the glass.
-        override func hitTest(_ point: NSPoint) -> NSView? { nil }
-    }
-}
-
-@available(macOS 26.0, *)
-struct DropletGlass: View {
-    var body: some View {
-        let shape = RoundedRectangle(cornerRadius: DropletSurfaceView.cornerRadius, style: .continuous)
-        shape
-            .fill(.clear)
-            .glassEffect(.clear, in: shape)
-            .mask {
-                shape.fill(.black.opacity(0.66))
-                    .overlay(shape.strokeBorder(.black, lineWidth: 7).blur(radius: 2))
-            }
-            .overlay(shape.fill(.black.opacity(0.44)))
-            .overlay {
-                shape.strokeBorder(
-                    LinearGradient(colors: [.white.opacity(0.34), .clear, .black.opacity(0.45)],
-                                   startPoint: .top, endPoint: .bottom),
-                    lineWidth: 0.7)
-            }
+            : (glass == nil ? NSColor.black.withAlphaComponent(0.55).cgColor : nil)
     }
 }

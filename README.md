@@ -23,7 +23,7 @@ A lightweight, macOS menubar utility that replaces the Dock with a customizable,
 - **Rich context menus** — per-window activate/close, Close All, Quit / Force Quit / Quit Apps to the Right, "Don't Quit When Closed" protection, and Finder extras (New Window, Open folder, Empty Trash)
 - **Fullscreen handling** — the taskbar hides automatically while a fullscreen or player window is active (configurable)
 - **Multi-screen support** — one taskbar per display (configurable)
-- **Three styles** — a full-width *Taskbar*, a floating *Dock*-style pill, or *Droplet*: a full-width floating bar of live macOS 26+ glass, dimmed and bent at the rim like a water drop (a dark bar on older macOS)
+- **Three styles** — a full-width *Taskbar*, a floating *Dock*-style pill, or *Droplet*: a full-width floating bar of live macOS 26+ glass (dark clear system glass; a dark bar on older macOS)
 - **Themes** — system / dark / light / custom background color, with automatic translucency (vibrancy)
 - **Zoomed-window handling** — optionally keep zoomed (green-button) windows above the taskbar
 - **Launch animation** — apps animate in when they launch; minimize/restore bounce animations
