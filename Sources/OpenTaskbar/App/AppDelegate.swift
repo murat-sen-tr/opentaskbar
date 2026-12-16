@@ -69,6 +69,15 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         }
         dockManager.hideDock()
         createTaskbarPanels()
+        // Thumbnails were only asked for when the setting was switched on; with it on by default
+        // (or a build signed differently) the grant never came and hover silently fell back to the list.
+        // Ask once: the request opens System Settings, and the grant only applies after a relaunch.
+        let askedKey = "screenRecordingRequestedAtLaunch"
+        if settings.showThumbnails && !PermissionsManager.shared.isScreenRecordingGranted
+            && !UserDefaults.standard.bool(forKey: askedKey) {
+            UserDefaults.standard.set(true, forKey: askedKey)
+            PermissionsManager.shared.requestScreenRecording()
+        }
         windowManager.start()
         setupStatusItem()
         setupAutoUpdate()
