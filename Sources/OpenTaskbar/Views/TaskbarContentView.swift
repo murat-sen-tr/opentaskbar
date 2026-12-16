@@ -280,10 +280,16 @@ final class TaskbarContentView: NSView, ForgivingHitTarget {
     private func applyTheme() {
         if let surface = dropletView as? DropletSurfaceView {
             backgroundView.isHidden = true
-            // The droplet glass is always dark (like desktop widgets), so its content is too.
-            appearance = NSAppearance(named: .darkAqua)
+            switch settings.backgroundTheme {
+            case .system: appearance = nil
+            case .dark: appearance = NSAppearance(named: .darkAqua)
+            case .light: appearance = NSAppearance(named: .aqua)
+            case .custom: appearance = ThemeManager.appearance(for: settings.customBackgroundColor)
+            }
+            surface.customTint = settings.backgroundTheme == .custom ? settings.customBackgroundColor : nil
             // Reduce Transparency: an opaque bar, as the other styles do.
             surface.isOpaqueFallback = !settings.translucentBar
+            surface.updateFill()
             return
         }
         ThemeManager.apply(

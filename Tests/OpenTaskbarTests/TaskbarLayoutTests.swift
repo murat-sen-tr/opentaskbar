@@ -47,18 +47,37 @@ final class TaskbarLayoutTests: XCTestCase {
 
     // Live system glass shows the windows behind the bar: the public clear glass, dark,
     // with a 20% black tint. No private variant.
-    func testDropletUsesDarkPublicClearGlassOnMacOS26() throws {
+    func testDropletUsesPublicClearGlassOnMacOS26() throws {
         guard #available(macOS 26.0, *) else { throw XCTSkip("system glass needs macOS 26") }
-        let barHeight = ScreenGeometry.taskbarHeight(forIconSize: 32)
-        let panelHeight = ScreenGeometry.panelHeight(barHeight: barHeight)
-        let (surface, _) = try XCTUnwrap(surface(style: .droplet, panelHeight: panelHeight))
-        let glass = try XCTUnwrap(surface.subviews.first { $0 is NSGlassEffectView } as? NSGlassEffectView)
+        let glass = try dropletGlass(theme: .dark)
 
-        XCTAssertEqual(glass.frame, surface.bounds)
         XCTAssertEqual(glass.style, .clear)
-        XCTAssertEqual(glass.tintColor, NSColor(calibratedWhite: 0, alpha: 0.20))
-        XCTAssertEqual(glass.appearance?.name, .darkAqua)
         XCTAssertEqual(glass.cornerRadius, DropletSurfaceView.cornerRadius)
+    }
+
+    // The glass follows the Background Theme like the other styles: dark or light, 20% tint.
+    func testDropletGlassFollowsTheTheme() throws {
+        guard #available(macOS 26.0, *) else { throw XCTSkip("system glass needs macOS 26") }
+        let dark = try dropletGlass(theme: .dark)
+        XCTAssertEqual(dark.effectiveAppearance.bestMatch(from: [.darkAqua, .aqua]), .darkAqua)
+        XCTAssertEqual(dark.tintColor, NSColor.black.withAlphaComponent(0.20))
+
+        let light = try dropletGlass(theme: .light)
+        XCTAssertEqual(light.effectiveAppearance.bestMatch(from: [.darkAqua, .aqua]), .aqua)
+        XCTAssertEqual(light.tintColor, NSColor.white.withAlphaComponent(0.20))
+    }
+
+    @available(macOS 26.0, *)
+    private func dropletGlass(theme: TaskbarSettings.BackgroundTheme) throws -> NSGlassEffectView {
+        let settings = TaskbarSettings.shared
+        let originalTheme = settings.backgroundTheme
+        settings.backgroundTheme = theme
+        defer { settings.backgroundTheme = originalTheme }
+        let barHeight = ScreenGeometry.taskbarHeight(forIconSize: 32)
+        let (surface, _) = try XCTUnwrap(surface(style: .droplet, panelHeight: ScreenGeometry.panelHeight(barHeight: barHeight)))
+        let glass = try XCTUnwrap(surface.subviews.first { $0 is NSGlassEffectView } as? NSGlassEffectView)
+        XCTAssertEqual(glass.frame, surface.bounds)
+        return glass
     }
 
     // Ordering a .canJoinAllSpaces panel out and back in during a Space transition
