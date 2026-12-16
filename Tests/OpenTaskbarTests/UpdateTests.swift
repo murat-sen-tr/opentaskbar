@@ -396,7 +396,11 @@ final class UpdateManagerDecisionTests: XCTestCase {
         XCTAssertEqual(manager.status, .upToDate)
     }
 
-    func testPrereleasesAreIgnoredByDefault() {
+    func testPrereleasesAreIgnoredWhenOptedOut() {
+        let settings = TaskbarSettings.shared
+        let original = settings.includePrereleaseUpdates
+        settings.includePrereleaseUpdates = false
+        defer { settings.includePrereleaseUpdates = original }
         let manager = makeManager(history: makeStore())
         manager.evaluate(
             release(tag: "v0.2.0-beta.1", prerelease: true),

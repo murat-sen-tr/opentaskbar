@@ -59,6 +59,10 @@ final class TaskbarSettings {
         didSet { UserDefaults.standard.set(showStartButton, forKey: "showStartButton"); postChange() }
     }
 
+    @Published var showAppsButton: Bool {
+        didSet { UserDefaults.standard.set(showAppsButton, forKey: "showAppsButton"); postChange() }
+    }
+
         @Published var backgroundTheme: BackgroundTheme {
             didSet {
                 UserDefaults.standard.set(backgroundTheme.rawValue, forKey: "backgroundTheme")
@@ -205,25 +209,26 @@ final class TaskbarSettings {
 
     private init() {
         let defaults = UserDefaults.standard
-        self.showThumbnails = defaults.object(forKey: "showThumbnails") as? Bool ?? false
+        self.showThumbnails = defaults.object(forKey: "showThumbnails") as? Bool ?? true
         self.minimizeOnActiveAppClick = defaults.object(forKey: "minimizeOnActiveAppClick") as? Bool ?? true
         self.showStartButton = defaults.object(forKey: "showStartButton") as? Bool ?? true
+        self.showAppsButton = defaults.object(forKey: "showAppsButton") as? Bool ?? true
         self.showAppNames = defaults.object(forKey: "showAppNames") as? Bool ?? false
         self.showOnAllScreens = defaults.object(forKey: "showOnAllScreens") as? Bool ?? true
         self.barAlignment = BarAlignment(rawValue: defaults.string(forKey: "barAlignment") ?? "") ?? .center
         self.style = TaskbarStyle(rawValue: defaults.string(forKey: "style") ?? "") ?? .taskbar
-        self.barSpacing = defaults.object(forKey: "barSpacing") as? Double ?? 4.0
-        self.iconSize = defaults.object(forKey: "iconSize") as? Double ?? 32.0
+        self.barSpacing = defaults.object(forKey: "barSpacing") as? Double ?? 0.0
+        self.iconSize = defaults.object(forKey: "iconSize") as? Double ?? 36.0
         self.quitOnLastWindowClose = defaults.object(forKey: "quitOnLastWindowClose") as? Bool ?? false
         self.launchAtLogin = defaults.object(forKey: "launchAtLogin") as? Bool ?? true
         self.animationsEnabled = defaults.object(forKey: "animationsEnabled") as? Bool ?? true
         self.hoverDelay = defaults.object(forKey: "hoverDelay") as? Double ?? 0.4
         self.autoCheckForUpdates = defaults.object(forKey: "autoCheckForUpdates") as? Bool ?? true
-        self.installUpdatesAutomatically = defaults.object(forKey: "installUpdatesAutomatically") as? Bool ?? false
-        self.includePrereleaseUpdates = defaults.object(forKey: "includePrereleaseUpdates") as? Bool ?? false
-        self.constrainZoomedWindows = defaults.object(forKey: "constrainZoomedWindows") as? Bool ?? false
+        self.installUpdatesAutomatically = defaults.object(forKey: "installUpdatesAutomatically") as? Bool ?? true
+        self.includePrereleaseUpdates = defaults.object(forKey: "includePrereleaseUpdates") as? Bool ?? true
+        self.constrainZoomedWindows = defaults.object(forKey: "constrainZoomedWindows") as? Bool ?? true
         self.hideOnFullscreen = defaults.object(forKey: "hideOnFullscreen") as? Bool ?? true
-        self.showRunningAppsWithoutWindows = defaults.object(forKey: "showRunningAppsWithoutWindows") as? Bool ?? false
+        self.showRunningAppsWithoutWindows = defaults.object(forKey: "showRunningAppsWithoutWindows") as? Bool ?? true
         self.language = defaults.string(forKey: "language") ?? ""
         self.backgroundTheme = BackgroundTheme(rawValue: defaults.string(forKey: "backgroundTheme") ?? "") ?? .system
         defaults.removeObject(forKey: "translucentBar")

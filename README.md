@@ -152,19 +152,20 @@ Open **Preferences…** from the menu bar (⌘,). Changes apply immediately.
 | General | Show on All Screens | On | One taskbar per display vs. primary display only |
 | Appearance | Background Theme | System | System / Dark / Light / Custom |
 | Appearance | Custom Color | — | Background color (shown when theme is Custom) |
-| Appearance | App Icon Size | 32 pt | Icon size, 16–64 pt |
-| Appearance | Bar Spacing | 4 px | Spacing between app buttons, 0–16 px |
+| Appearance | App Icon Size | 36 pt | Icon size, 16–64 pt |
+| Appearance | Bar Spacing | 0 px | Spacing between app buttons, 0–16 px |
 | Display Options | Launch at Login | On | Start automatically at login |
 | Display Options | Enable Animations | On | Launch / minimize / restore animations |
-| Display Options | Show Window Thumbnails on Hover | Off | Live thumbnails vs. window list; requires Screen Recording |
+| Display Options | Show Window Thumbnails on Hover | On | Live thumbnails vs. window list; requires Screen Recording |
 | Display Options | Show App Names | Off | App name text next to icons |
 | Display Options | Show Spotlight Button | On | Show/hide the Start (Spotlight) button |
+| Display Options | Show Apps Button | On | Show/hide the Apps button (macOS Apps launcher) left of the Spotlight button |
 | Display Options | Hide Taskbar on Fullscreen | On | Auto-hide when a fullscreen window is active |
 | Display Options | Quit Apps When All Windows Close | Off | Quit an app when its last window closes |
-| Display Options | Keep Zoomed Windows Above Taskbar | Off | Prevent zoomed windows from overlapping the bar |
+| Display Options | Keep Zoomed Windows Above Taskbar | On | Prevent zoomed windows from overlapping the bar |
 | Updates | Automatically Check for Updates | On | Check the release feed once a day |
-| Updates | Download and Install Updates Automatically | Off | Install without asking |
-| Updates | Include Pre-release Versions | Off | Also consider GitHub pre-releases |
+| Updates | Download and Install Updates Automatically | On | Install without asking |
+| Updates | Include Pre-release Versions | On | Also consider GitHub pre-releases |
 | — | Reset to Defaults | — | Restore all defaults |
 
 ## How it works
