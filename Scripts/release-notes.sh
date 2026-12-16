@@ -16,7 +16,7 @@ set -euo pipefail
 # PREVIOUS_TAG defaults to the newest reachable v* tag that is not VERSION.
 #
 # Environment:
-#   OPENTASKBAR_OWNER   GitHub owner (default: sajidalianjum)
+#   OPENTASKBAR_OWNER   GitHub owner (default: murat-sen-tr)
 #   OPENTASKBAR_REPO    GitHub repository name (default: opentaskbar)
 
 PROJECT_DIR="$(cd "$(dirname "$0")/.." && pwd)"
@@ -26,7 +26,7 @@ VERSION="${1:-$(/usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' R
 VERSION="${VERSION#v}"
 TAG="v${VERSION}"
 
-OWNER="${OPENTASKBAR_OWNER:-sajidalianjum}"
+OWNER="${OPENTASKBAR_OWNER:-murat-sen-tr}"
 REPO="${OPENTASKBAR_REPO:-opentaskbar}"
 
 # Previous release tag: newest v* tag reachable from HEAD, excluding the tag for

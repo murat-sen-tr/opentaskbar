@@ -14,7 +14,7 @@ set -euo pipefail
 #   ./Scripts/install.sh
 #
 # Environment overrides:
-#   OPENTASKBAR_OWNER        GitHub owner            (default: sajidalianjum)
+#   OPENTASKBAR_OWNER        GitHub owner            (default: murat-sen-tr)
 #   OPENTASKBAR_VERSION      Pin a release, e.g. 0.1.0
 #   OPENTASKBAR_INSTALL_DIR  Install location        (default: /Applications, then ~/Applications)
 #   OPENTASKBAR_SHA256       Expected sha256 of the downloaded zip
@@ -23,7 +23,7 @@ set -euo pipefail
 # Uninstall:  rm -rf "/Applications/OpenTaskbar.app"   (settings live in UserDefaults)
 
 APP_NAME="OpenTaskbar"
-OWNER="${OPENTASKBAR_OWNER:-sajidalianjum}"
+OWNER="${OPENTASKBAR_OWNER:-murat-sen-tr}"
 REPO="opentaskbar"
 
 STABLE_URL="https://github.com/${OWNER}/${REPO}/releases/latest/download/${APP_NAME}.zip"

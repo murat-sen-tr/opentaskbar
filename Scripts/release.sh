@@ -37,7 +37,7 @@ if [ "${OPENTASKBAR_PUBLISH:-0}" = "1" ]; then
         gh release create "v${VERSION}" "${ZIP}" "${ALIAS}" "${PROJECT_DIR}/Scripts/install.sh" \
             --title "OpenTaskbar ${VERSION}" \
             --notes-file "${NOTES_FILE}"
-        echo "Published: https://github.com/${OPENTASKBAR_OWNER:-sajidalianjum}/opentaskbar/releases/tag/v${VERSION}"
+        echo "Published: https://github.com/${OPENTASKBAR_OWNER:-murat-sen-tr}/opentaskbar/releases/tag/v${VERSION}"
     else
         echo "error: OPENTASKBAR_PUBLISH=1 requires the GitHub CLI (gh) to be installed and authenticated." >&2
         echo "  Install:  brew install gh && gh auth login" >&2
@@ -53,6 +53,6 @@ else
   --title \"OpenTaskbar ${VERSION}\" \\
   --notes-file \"${NOTES_FILE}\""
     echo ""
-    echo "(Or upload ${ZIP} at https://github.com/sajidalianjum/opentaskbar/releases/new)"
+    echo "(Or upload ${ZIP} at https://github.com/murat-sen-tr/opentaskbar/releases/new)"
     echo "=============================================================="
 fi

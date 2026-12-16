@@ -7,7 +7,7 @@ import Foundation
 //     find nothing new cost no rate-limit budget (the API answers 304).
 final class UpdateFeedClient {
     static let defaultAPIBase = URL(string: "https://api.github.com")!
-    static let defaultOwner = "sajidalianjum"
+    static let defaultOwner = "murat-sen-tr"
     static let defaultRepository = "opentaskbar"
 
     private let session: URLSession

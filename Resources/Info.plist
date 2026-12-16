@@ -37,8 +37,8 @@
 	<key>NSSupportsSuddenTermination</key>
 	<true/>
 	<key>OpenTaskbarReleaseAPIBase</key>
-	<string>https://api.github.com/repos/sajidalianjum/opentaskbar/releases/latest</string>
+	<string>https://api.github.com/repos/murat-sen-tr/opentaskbar/releases/latest</string>
 	<key>OpenTaskbarReleasesPageURL</key>
-	<string>https://github.com/sajidalianjum/opentaskbar/releases/latest</string>
+	<string>https://github.com/murat-sen-tr/opentaskbar/releases/latest</string>
 </dict>
 </plist>
