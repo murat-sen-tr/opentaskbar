@@ -59,7 +59,7 @@ UpdateInstaller.unpack     (0.8–0.9)   ditto -x -k
       ▼
 UpdateInstaller.validate   (0.9)   bundle id + version + executable + codesign
       ▼
-UpdateInstaller.stage      new bundle under ~/Library/Caches/com.opentaskbar.app
+UpdateInstaller.stage      new bundle under ~/Library/Caches/tr.com.lyfe.macwinner
       ▼
 UpdateInstaller.scheduleReplacement  → detached /bin/sh helper
       ▼
@@ -122,7 +122,7 @@ user skipped. Nothing here is synced; the app has no iCloud/entitlements.
   replacement launch re-saves and re-hides it exactly as a normal launch does.
 - **The helper waits up to 10 s** for the old process to exit before proceeding,
   so a slow termination does not corrupt the swap. Logs land in
-  `~/Library/Caches/com.opentaskbar.app/updates/apply/apply-update.log`.
+  `~/Library/Caches/tr.com.lyfe.macwinner/updates/apply/apply-update.log`.
 - **Ad-hoc signing caveat.** Every ad-hoc update changes the `cdhash`, so the
   Accessibility grant has to be re-approved. The helper clears the stale TCC
   entry so the user gets a clean prompt instead of an app that waits forever.

@@ -41,7 +41,7 @@ final class UpdateInstaller: NSObject {
         let base = FileManager.default.urls(for: .cachesDirectory, in: .userDomainMask).first
             ?? URL(fileURLWithPath: NSTemporaryDirectory(), isDirectory: true)
         return base
-            .appendingPathComponent("com.opentaskbar.app", isDirectory: true)
+            .appendingPathComponent("tr.com.lyfe.macwinner", isDirectory: true)
             .appendingPathComponent("updates", isDirectory: true)
     }
 
@@ -379,7 +379,7 @@ final class UpdateInstaller: NSObject {
         DEST='\(currentBundle.path)'
         LOG='\(logURL.path)'
         PID=\(pid)
-        BUNDLE_ID='\(Bundle.main.bundleIdentifier ?? "com.opentaskbar.app")'
+        BUNDLE_ID='\(Bundle.main.bundleIdentifier ?? "tr.com.lyfe.macwinner")'
         STATE_FILE="$HOME/.config/opentaskbar/installed-cdhash"
 
         exec >>"$LOG" 2>&1

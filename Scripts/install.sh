@@ -149,7 +149,7 @@ PREVIOUS_CDHASH="$(cat "${STATE_FILE}" 2>/dev/null || true)"
 TCC_RESET=false
 
 if [ "${SIGNATURE_KIND}" = "adhoc" ] && [ -n "${PREVIOUS_CDHASH}" ] && [ "${PREVIOUS_CDHASH}" != "${CDHASH}" ]; then
-    if tccutil reset Accessibility com.opentaskbar.app >/dev/null 2>&1; then
+    if tccutil reset Accessibility tr.com.lyfe.macwinner >/dev/null 2>&1; then
         TCC_RESET=true
     fi
 fi

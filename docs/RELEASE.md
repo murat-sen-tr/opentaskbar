@@ -115,7 +115,7 @@ which changes on every build. For a certificate-signed build it is
 
 ```text
 ad-hoc   designated => cdhash H"…"                                # new every build → grant lost
-signed   designated => identifier "com.opentaskbar.app" and certificate leaf = H"…"   # stable
+signed   designated => identifier "tr.com.lyfe.macwinner" and certificate leaf = H"…"   # stable
 ```
 
 You can use any long-lived certificate (a paid **Developer ID Application** is

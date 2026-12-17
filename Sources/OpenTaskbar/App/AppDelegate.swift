@@ -29,7 +29,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 
         let permissions = PermissionsManager.shared
         if !permissions.isAccessibilityGranted {
-            Logger.shared.log("Accessibility permission not granted; prompting and polling every 2s. If you already granted it, the grant may be stale after an update — run: tccutil reset Accessibility com.opentaskbar.app")
+            Logger.shared.log("Accessibility permission not granted; prompting and polling every 2s. If you already granted it, the grant may be stale after an update — run: tccutil reset Accessibility tr.com.lyfe.macwinner")
             permissions.requestAccessibility()
             setupPermissionPendingStatusItem()
             startPermissionsPolling()
